@@ -40,7 +40,7 @@ Une ligne par étape, remplie pendant le travail.
 | 09:21 | 3 | Ajout classe boutton pour le lien "Voir" avec contour bleu | | |
 | 09:30 | 3 | Recherche de classe pour un champ large dans le formulaire, ajout du class mb-3 pour les champs, form-label pour les label et form-control pour les champs a remplir, ajout btn-primary pour l'enregistrement | | |
 | 09:49 | 3 | Deplacer footer en dehors du conteneur, utiliser text-center text-muted pour centrer et griser le texte | | |
-| 10:00 | 5 | Copier navigation et footer pour la creation de detail.html | | |
+| 10:00 | 5 | Copier navigation et footer pour la creation de detail.html, utilisation de card pour le detail d'un equipement, ajout de badge de disponibilite, ajout hitoriques d'emprunts avec list-group | | |
 
 
 ### Questions posées par le TP
