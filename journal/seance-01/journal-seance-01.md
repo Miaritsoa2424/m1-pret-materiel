@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08:00 | 1 | Creation du depot git, copie de liste.html, remplissage des trous dans liste.html, validation dans ValidateHTML | Le site de validation mentionne dans le tp n'est pas accessible | Utilisation de ValidateHTML |
-| | 2 | | | |
+| 08:22 | 2 | Copie du squellete de liste pour le formulaire, suppresssion de contenue de main, copie du contenue main, remplissage des types et nom des champ dans le formulaire, Test de la page dans le navigateur | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,7 @@ Les balises thead et tbody permettent de séparer l'en-tête du tableau et son c
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : "id" sert de reference pour le DOM et "name" est l'identifiant du variable dans le formulaire. C'est "name" qui servira a PHP de recevoir le valeur du champ
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
