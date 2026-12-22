@@ -2,7 +2,7 @@
   require __DIR__ . '/inc/db.php';
 
   $pdo = connecter();
-  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+  $equipements_dispo = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
 
 ?>
 
@@ -63,8 +63,8 @@
                 <div class="mb-3">
                     <label for="equipement" class="form-label">Équipement</label>
                     <select class="form-select" id="equipement" name="equipement">
-                        <?php foreach ($equipements as $eq): ?>
-                            <option value="<?= e($eq['reference']) ?>"><?= e($eq['designation']) ?></option>
+                        <?php foreach ($equipements_dispo as $eq): ?>
+                            <option value="<?= e($eq['id']) ?>"><?= e($eq['designation']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
