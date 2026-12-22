@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 21:22  | 1 | Remplir les trous dans le schema propose, se documenter sur les attributs de PDO, configuration de PDO, remplir init.php, test avec php init.php | Trouver le curseur adequat pour recuprer les donnees retourner  | Se documenter |
-|   | 2 |  |  |  |
+|  22:25 | 2 | Copier le contenu dynamique, remplir les trous, creer une fonction pour les couleurs de badges dynamiques, test  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -48,7 +48,7 @@ PDO::ERRMODE_EXCEPTION definie le mode gestion des erreurs sql, ici, il vient em
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Ce sont les memes choses. Parce que $eq['id'] est retourne sous format texte depuis la base de donnees, on doit realiser un cast avant
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 

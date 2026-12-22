@@ -1,3 +1,23 @@
+<?php
+  require __DIR__ . '/inc/db.php';
+
+  $pdo = connecter();
+  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+  function badgeClass(string $etat): string
+  {
+    if ($etat === 'Disponible') {
+      return 'table-success';
+    } elseif ($etat === 'Prêté') {
+      return 'table-warning';
+    } elseif ($etat === 'En panne') {
+      return 'table-danger';
+    }
+    return '';
+  }
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 
@@ -48,30 +68,22 @@
         </tr>
       </thead>
       <tbody>
+        <?php
+        if (empty($equipements)) {
+          echo '<tr><td colspan="4" class="text-center">Aucun équipement </td></tr>';
+          }
+          else { 
+        ?>
+        <?php
+          foreach($equipements as $eq): ?>
         <tr>
-          <td>VP-001</td>
-          <td>Vidéoprojecteur</td>
-          <td class="table-success">Disponible</td>
-          <td><a href="detail.html" class="btn btn-primary btn-sm">Voir</a></td>
+          <td><?= e($eq['reference']) ?></td>
+          <td><?= e($eq['designation']) ?></td>
+          <td class="<?= badgeClass($eq['etat']) ?>"><?= e($eq['etat']) ?></td>
+          <td><a href="detail.php?id=<?= (int) $eq['id'] ?>" class="btn btn-primary btn-sm">Voir</a></td>
         </tr>
-        <tr>
-          <td>VP-002</td>
-          <td>Ordinateur portable</td>
-          <td class="table-danger">En panne</td>
-          <td><a href="detail.html" class="btn btn-primary btn-sm">Voir</a></td>
-        </tr>
-        <tr>
-          <td>VP-003</td>
-          <td>Tablette</td>
-          <td class="table-warning">Prêté</td>
-          <td><a href="detail.html" class="btn btn-primary btn-sm">Voir</a></td>
-        </tr>
-        <tr>
-          <td>VP-004</td>
-          <td>Imprimante</td>
-          <td class="table-success">Disponible</td>
-          <td><a href="detail.html" class="btn btn-primary btn-sm">Voir</a></td>
-        </tr>
+          <?php endforeach;
+          } ?>
       </tbody>
     </table>
     
