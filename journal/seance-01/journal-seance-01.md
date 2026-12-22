@@ -41,6 +41,8 @@ Une ligne par étape, remplie pendant le travail.
 | 09:30 | 3 | Recherche de classe pour un champ large dans le formulaire, ajout du class mb-3 pour les champs, form-label pour les label et form-control pour les champs a remplir, ajout btn-primary pour l'enregistrement | | |
 | 09:49 | 3 | Deplacer footer en dehors du conteneur, utiliser text-center text-muted pour centrer et griser le texte | | |
 | 10:00 | 5 | Copier navigation et footer pour la creation de detail.html, utilisation de card pour le detail d'un equipement, ajout de badge de disponibilite, ajout hitoriques d'emprunts avec list-group | | |
+| 10:20 | 6 | Ajouter champ data-bs-theme dans le html, ajouter boutton modification de theme dans la navigation, creer un code javascript pour changer la valeur de data-bs-theme au moment du clic sur le boutton de theme | | |
+
 
 
 ### Questions posées par le TP
@@ -78,15 +80,15 @@ Quelles sont les valeurs alternatives et qui sont obligatoires?
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** : 6
+- **Essai seul avant le prompt** : 0
+- **Prompt envoyé** : Dans une page HTML utilisant bootstrap,comment ajouter un mode sombre?
+Donne moi les etapes a suivre pour uniquement une page
+- **Réponse retenue** : La balise data-bs-theme gere le mode, le javascript vient modifier la valeur de cette balise lors de du clic sur un boutton
 - **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Vérification effectuée** : Ajout directement de data-bs-theme="dark" puis verification dans le navigateur si la page est en mode sombre
+- **Apprentissage** : Utiliser data-bs-theme pour pouvoir modifier les themes, on doit le definir dans le css au cas ou on n'utilise pas bootstrap
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
