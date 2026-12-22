@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 08:35 | 3 | Ajout des deux liens pour bootstrap et style css dans la page, Ajout du javascript de bootstrap, Ajout de style dans la bare de navigation selon cahier des charges, Ajout d'un composant simple depuis bootstrap pour tester l'import, Recherche de composant pour navigation retractable | | |
 | 09:03 | 3 | Mise en page centre pour le main, Recherche dans le documentation, Utilisation de container-md | | |
 | 09:10 | 3 | Ajout de class table pour tableau et class table-striped pour les surlignages, utilisation des class table-success/warning/danger dans les cellules d'Etat des equipements  | | |
-| 09:21 | 3 |  | | |
+| 09:21 | 3 | Aajout classe boutton pour le lien "Voir" avec contour bleu | | |
 
 ### Questions posées par le TP
 
