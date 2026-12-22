@@ -1,8 +1,11 @@
 <?php
   require __DIR__ . '/inc/db.php';
 
+  $equipement_id = $_GET['equipement'];
+
   $pdo = connecter();
   $equipements_dispo = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
+
 
 ?>
 
