@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 08:00 | 1 | Creation du depot git, copie de liste.html, remplissage des trous dans liste.html, validation dans ValidateHTML | Le site de validation mentionne dans le tp n'est pas accessible | Utilisation de ValidateHTML |
 | 08:22 | 2 | Copie du squellete de liste pour le formulaire, suppresssion de contenue de main, copie du contenue main, remplissage des types et nom des champ dans le formulaire, Test de la page dans le navigateur | | |
-| | 3 | | | |
+| 08:35 | 3 | Ajout des deux liens pour bootstrap et style css dans la page, Ajout du javascript de bootstrap, Ajout de style dans la bare de navigation selon cahier des charges, Ajout d'un composant simple depuis bootstrap pour tester l'import, Recherche de composant pour navigation retractable | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
