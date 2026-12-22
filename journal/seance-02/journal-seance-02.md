@@ -33,11 +33,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 21:22  | 1 | Remplir les trous dans le schema propose, se documenter sur les attributs de PDO, configuration de PDO, remplir init.php, test avec php init.php | Trouver le curseur adequat pour recuprer les donnees retourner  | Se documenter |
 |  22:25 | 2 | Copier le contenu dynamique, remplir les trous, creer une fonction pour les couleurs de badges dynamiques, test  |  |  |
-| 22:48 | 3 | Dynamiser la section de selection d'equipement dans le formulaire, Ajouter dans une variable la liste des equipements, Boucler avec foreach dans le select , Realiser un filtre au noveau SQL pour uniquement recevoir les equipements disponibles, Recevoir la variable passer dans le lien, Essayer d'afficher, Rechercher uniquement l'equioement ayant l'id envoye, Ajouter une condition si l'utilisateur a envoye l'id, si oui,on affiche uniquement l'equipement de l'id sinon,afficher les tous |  |  |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
-|  | 7 |  |  |  |
+| 22:48 | 3 | Dynamiser la section de selection d'equipement dans le formulaire, Ajouter dans une variable la liste des equipements, Boucler avec foreach dans le select , Realiser un filtre au noveau SQL pour uniquement recevoir les equipements disponibles, Recevoir la variable passer dans le lien, Essayer d'afficher, Rechercher uniquement l'equipement ayant l'id envoye, Ajouter une condition si l'utilisateur a envoye l'id, si oui,on affiche uniquement l'equipement de l'id sinon,afficher tous |  |  |
+| 23:30 | 3 | Ajouter traitement.php pour la validation et l'insertion, Ajouter redirection vers traitement.php dans le formulaire, validation de donnees envoyes avec filter_var et verification des donnees obligatoires, Ajout d'une variable pour stocker les messages d'erreur |  |  |
+| 23:54 | 3 | Creer une fonction pour verifier la disponibilite d'un equipement, Stocker dans un tableau associatif les contenus du formulaire, Envoyer vers le formulaire via get et redirecction en header location |  |  |
+| 00:12 | 3 | Ajouter une condition sur les value de chaque champ pour afficher l'ancienne valeur inserer par l'utilisateur, Ajout de section pour afficher les messages d'erreurs |  |  |
+| 00:19  | 3 | Dans traitement.php, ajout try catch pour la transaction, Insertion de la ligne de pret puis mise a jour de l'equipement | Realisation d'une transaction, entrer dans rollback or qu'aucune transaction n'est lance | Ajoute de beginTransaction |
 
 ### Questions posées par le TP
 
@@ -126,6 +126,27 @@ $pdo = new PDO('sqlite:' . DB_FILE);
 - **Vérification effectuée** :  
 - **Apprentissage** : Illuster le retour du requete avant de choisir quel curseur utilise
 
+
+### Echange n° 3
+
+- **Partie / niveau** :  3 / 1
+- **Essai seul avant le prompt** :  15
+- **Prompt envoyé** :  Comment realiser une validation de format d'email sur php?
+- **Réponse retenue** :  la méthode recommandée pour vérifier le format d'une adresse e-mail est d'utiliser filter_var() avec le filtre FILTER_VALIDATE_EMAIL.
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  Test directement de la validation d'email
+- **Apprentissage** : PHP gere tres bien la validation de donnees avec filter_var,pas besoin de condition === ou regex
+
+### Echange n° 4
+
+- **Partie / niveau** :  3 / 1
+- **Essai seul avant le prompt** :  
+- **Prompt envoyé** :  Que peut filtrer avec filter_var?
+- **Réponse retenue** :  MAIL, INT, FLOAT, BOOLEAN, URL, IP, MAC
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  Test directement de la validation d'id equipement
+- **Apprentissage** : PHP gere tres bien la validation de donnees avec filter_var,pas besoin de condition === ou regex
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -142,6 +163,14 @@ Stack trace:
 #1 {main}
   thrown in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/init.php on line 9  | Erreur de syntaxe pour reference  | REFERENCES au lieu de REFERENCE   | Se documenter des syntaxes du SGBD avant d'ecrire  |
 | Base créée : 1 équipements | Utilisation de execute  | Utiliser fecthColumn pour recuperer la valeur dans une colonne | Se documenter |
+|#0 /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php(80): PDO->rollBack()
+#1 {main}
+  thrown in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php on line 80
+[Wed Dec 23 00:23:49 2026] [::1]:58484 [500]: POST /traitement.php - Uncaught PDOException: There is no active transaction in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php:80
+Stack trace:
+#0 /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php(80): PDO->rollBack()
+#1 {main}
+  thrown in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php on line 80| Aucune transaction active or on realise un rollback |Ajouter beginTransaction pour debuter une transaction||
 ---
 
 ## 7\. Défi de niveau 3 (si réalisé)
