@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
+| 21:22  | 1 | Remplir les trous dans le schema propose, se documenter sur les attributs de PDO, configuration de PDO, remplir init.php, test avec php init.php | Trouver le curseur adequat pour recuprer les donnees retourner  | Se documenter |
+|   | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -102,23 +102,28 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
+- **Partie / niveau** :  1
+- **Essai seul avant le prompt** (durée, résultat) :  17
+- **Prompt envoyé** :  Dans le cas d'initialisation de connection vers sqlite,que signifie ces attributs?
+$pdo = new PDO('sqlite:' . DB_FILE);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::___);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::___);
+    $pdo->exec('PRAGMA foreign_keys = ON');
+    return $pdo;
+- **Réponse retenue** (résumé) :  Avant d'utliser l'instance de PDO, il faut configurer son comportement, notamment sur comment il vas gerer les erreurs(warning ou silence ou exception) mais aussi comment il va rendre les donnees
 - **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  Recherche d'alternative possible sur les deux valeurs des attributs
+- **Apprentissage** (une phrase, avec vos mots) : Configurer PDO avant utilisation et en mode developpement, on dois toujours etre sur le mode exception pour les erreurs niveaux base de donnees
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
+- **Partie / niveau** :  1 / 1
+- **Essai seul avant le prompt** :  10
+- **Prompt envoyé** :  Donne moi les curseurs pour exploiter les donnees issues de fecth assoc
+- **Réponse retenue** :  fecth() : recuperer une seule ligne,fecthColumn(): recuperer une seule colonne, fecthAll(): recuperer tout le contenue en version tableau
 - **Réponse rejetée ou modifiée** :  
 - **Vérification effectuée** :  
-- **Apprentissage** :
+- **Apprentissage** : Illuster le retour du requete avant de choisir quel curseur utilise
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
@@ -130,8 +135,12 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 | :---- | :---- | :---- | :---- |
-|  |  |  |  |
-
+| PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 1 near "REFERENCE": syntax error in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/init.php:9
+Stack trace:
+#0 /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/init.php(9): PDO->exec()
+#1 {main}
+  thrown in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/init.php on line 9  | Erreur de syntaxe pour reference  | REFERENCES au lieu de REFERENCE   | Se documenter des syntaxes du SGBD avant d'ecrire  |
+| Base créée : 1 équipements | Utilisation de execute  | Utiliser fecthColumn pour recuperer la valeur dans une colonne | Se documenter |
 ---
 
 ## 7\. Défi de niveau 3 (si réalisé)
