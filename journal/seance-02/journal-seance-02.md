@@ -43,7 +43,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : La premiere fois, il vient creer le fichier sqlite, la seconde fois apres verification, il ne cree plus.
+PDO::ERRMODE_EXCEPTION definie le mode gestion des erreurs sql, ici, il vient emmetre une exception au cas ou il y a une erreur
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
