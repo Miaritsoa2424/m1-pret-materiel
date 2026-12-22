@@ -39,6 +39,7 @@ Une ligne par étape, remplie pendant le travail.
 | 09:10 | 3 | Ajout de class table pour tableau et class table-striped pour les surlignages, utilisation des class table-success/warning/danger dans les cellules d'Etat des equipements  | | |
 | 09:21 | 3 | Ajout classe boutton pour le lien "Voir" avec contour bleu | | |
 | 09:30 | 3 | Recherche de classe pour un champ large dans le formulaire, ajout du class mb-3 pour les champs, form-label pour les label et form-control pour les champs a remplir, ajout btn-primary pour l'enregistrement | | |
+| 09:49 | 3 | Deplacer footer en dehors du conteneur, utiliser text-center text-muted pour centrer et griser le texte | | |
 
 
 ### Questions posées par le TP
@@ -55,7 +56,7 @@ Les balises thead et tbody permettent de séparer l'en-tête du tableau et son c
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se plie a 990px, c'est "navbar-expand-lg" qui gere a quel moment,la navigation vas se replier, en modifiant "lg" par une autre variable(md,xxl)
 
 ---
 
