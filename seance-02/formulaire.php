@@ -4,8 +4,12 @@
   $equipement_id = $_GET['equipement'];
 
   $pdo = connecter();
-  $equipements_dispo = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
-
+  
+  if ($equipement_id) {
+    $equipements_dispo = $pdo->query('SELECT * FROM equipements WHERE id = ' . (int) $equipement_id)->fetch();
+  } else {
+    $equipements_dispo = $pdo->query('SELECT * FROM equipements WHERE etat = "Disponible" ORDER BY reference')->fetchAll();
+  }
 
 ?>
 

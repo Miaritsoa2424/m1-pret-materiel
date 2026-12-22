@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 | 21:22  | 1 | Remplir les trous dans le schema propose, se documenter sur les attributs de PDO, configuration de PDO, remplir init.php, test avec php init.php | Trouver le curseur adequat pour recuprer les donnees retourner  | Se documenter |
 |  22:25 | 2 | Copier le contenu dynamique, remplir les trous, creer une fonction pour les couleurs de badges dynamiques, test  |  |  |
-| 22:48 | 3 | Dynamiser la section de selection d'equipement dans le formulaire, Ajouter dans une variable la liste des equipements, Boucler avec foreach dans le select , Realiser un filtre au noveau SQL pour uniquement recevoir les equipements disponibles, Recevoir la variable passer dans le lien, Essayer d'afficher,  |  |  |
+| 22:48 | 3 | Dynamiser la section de selection d'equipement dans le formulaire, Ajouter dans une variable la liste des equipements, Boucler avec foreach dans le select , Realiser un filtre au noveau SQL pour uniquement recevoir les equipements disponibles, Recevoir la variable passer dans le lien, Essayer d'afficher, Rechercher uniquement l'equioement ayant l'id envoye, Ajouter une condition si l'utilisateur a envoye l'id, si oui,on affiche uniquement l'equipement de l'id sinon,afficher les tous |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
