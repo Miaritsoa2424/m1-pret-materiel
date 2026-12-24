@@ -45,15 +45,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
 > Réponse : La premiere fois, il vient creer le fichier sqlite, la seconde fois apres verification, il ne cree plus.
-PDO::ERRMODE_EXCEPTION definie le mode gestion des erreurs sql, ici, il vient emmetre une exception au cas ou il y a une erreur
+PDO::ERRMODE_EXCEPTION definie le mode gestion des erreurs sql, ici, il vient emmetre une exception au cas ou il y a une erreur.
+Puisqu'il a ete ajoute dans gitignore
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse : Ce sont les memes choses. Parce que $eq['id'] est retourne sous format texte depuis la base de donnees, on doit realiser un cast avant
+> Réponse : Ce sont les memes choses.
+ Parce que $eq['id'] est retourné sous format texte depuis la base de donnees, on doit realiser un cast avant
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : apres F5, la page de liste est rechargee. Sans redirection, ca pourrait s'enregistrer une deuxieme fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -69,12 +71,12 @@ PDO::ERRMODE_EXCEPTION definie le mode gestion des erreurs sql, ici, il vient em
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
-| Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Formulaire vide | L'enregistrement echou | Oui  |
+| E-mail invalide | L'enregistrement echou et message d'erreur sur le champ | Oui  |
+| Retour antérieur à la sortie | L'enregistrement echou et explication des erreurs sur la date | Oui  |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Etat modifie | Oui |
+| Actualisation (F5) après enregistrement | la liste se recharge, pas de nouveau prêt | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | L'enregistrement echou et message d'erreur sur le champ | Oui |
 
 ---
 
