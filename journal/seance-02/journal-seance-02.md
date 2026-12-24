@@ -38,6 +38,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 23:54 | 3 | Creer une fonction pour verifier la disponibilite d'un equipement, Stocker dans un tableau associatif les contenus du formulaire, Envoyer vers le formulaire via get et redirecction en header location |  |  |
 | 00:12 | 3 | Ajouter une condition sur les value de chaque champ pour afficher l'ancienne valeur inserer par l'utilisateur, Ajout de section pour afficher les messages d'erreurs |  |  |
 | 00:19  | 3 | Dans traitement.php, ajout try catch pour la transaction, Insertion de la ligne de pret puis mise a jour de l'equipement | Realisation d'une transaction, entrer dans rollback or qu'aucune transaction n'est lance | Ajoute de beginTransaction |
+|11:00| Utiliser la page formulaire.php et non traitement.php, Creer une fonction de validation des donnees en copiant les conditions dans traitement.php, Creation de la fonction save_pret en copiant la contenue de try/catch dans taitement.php, Utilisation Request method pour reconnaitre la requete d'entre dans la page, Orchestration des fonctions et erreurs, Enlever required pour les test de valeur vide cote serveur, SUpprimer traitement.php| | |
 
 ### Questions posées par le TP
 
