@@ -82,7 +82,7 @@ if ($equipement_id) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $erroes = [];
+    $errors = [];
 
     $name = $_POST['emprunteur'];
     $email = $_POST['email'];
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = "L'équipement n'est pas disponible.";
         }
         if ($validation_results['state'] === 'error') {
-            $errors[] = $validation_results['messages'];
+            $errors = array_merge($errors, $validation_results['messages']);
         }
         header('Location: formulaire.php?valeurs=' . urlencode(json_encode($values)) . '&messages=' . urlencode(json_encode($errors)));
         exit;
