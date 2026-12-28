@@ -50,7 +50,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 13:00 | Echaper les textes | | |
 | 13:20 | Factoriser les headers et footer | | |
 | 16:24 | Ajout de champ de recherche par designation, rechercher un composant de recherche dans bootstrap, recevoir variable get, Ajouter une condition pour le choix du sql(avec ou sans filtre) | | ||
-| 16:14 | Apres avoir tester avec '' OR '1'='1', tous les equipements se sont tous affiche. Ce scenario est du au fait que ' OR '1'='1 ajoutes une seconde condition, et 1=1 est toujours vrai donc la filtre prend tous les elements dans la table | | |
+| 16:44 | Apres avoir tester avec '' OR '1'='1', tous les equipements se sont tous affiche. Ce scenario est du au fait que ' OR '1'='1 ajoutes une seconde condition, et 1=1 est toujours vrai donc la filtre prend tous les elements dans la table | | |
+| 16: 46 | Preparer la requete au lieu de faire une concatenation | | |
+| 16:48 | Supprimer l'echappement dans l'affichage de l'emprunteur | | |
+| 16:50 | Le navigateur execute directement le script JS parcequ'il se trouve dans une balise et le navigateur l'interprete comme une balise | | |
 
 
 ### Questions posées par le TP
@@ -76,7 +79,7 @@ Puisqu'il a ete ajoute dans gitignore
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, preparer une requete ne suffit pas,il faut aussi realiser un echappement a chaque contenue ajouter dans la page. Non, ce ne sont pas interchangeables car l'injection protege l'entrer dans la base de donnees tandis que l'echappement protege contre les attaques cotes affichage
 
 ---
 
@@ -97,19 +100,23 @@ Puisqu'il a ete ajoute dans gitignore
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
-- **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference
+ 
+- **Recherche normale** (valeur saisie et résultat) : "Ordinateur portable", Resultat : l'equipement Ordinateur portable s'est affiché  
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference, La liste complete des equipements , OR ajoute une alternative a la condition et 1=1 est une condition toujours affirmative d'ou le fait que la liste s'affiche completement
+- **Correction appliquée** (copiez la ligne de code) :  ```$sql = 'SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference';
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute([':q' => $q]); ```
+- **Résultat après correction** : ' OR '1'='1` : Aucun equipement s'affiche
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :  
-- **Valeur enregistrée** :  
-- **Comportement observé dans la page** :  
-- **Explication** :  
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :  ```            <p class="card-text"> Emprunter par : <?= $equipement['emprunteur'] ?> </p>```
+
+- **Valeur enregistrée** :  ```<script>alert('XSS')</script>```
+- **Comportement observé dans la page** :  Dialog d'affichage dans le navigateur
+- **Explication** :  Sans echapement, le navigateur execute la balise javascript
+- **Correction appliquée et résultat** : Ajout d'un echapement
 
 ---
 
@@ -176,7 +183,7 @@ if ($erreur) {
     http_response_code(404);
     echo "Erreur 404 : Page introuvable";
     exit;
-}
+} ```
 - **Réponse rejetée ou modifiée** :  
 - **Vérification effectuée** :  Test directement dans le code avec et sans echo
 - **Apprentissage** : Utiliser http_response_code pour definir le code HTTP retourné par le serveur.

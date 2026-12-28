@@ -8,7 +8,7 @@ $equipement_id = $_GET['id'];
 function getEquipement($pdo, $equipement_id)
 {
     try {
-        $stmt = $pdo->prepare("SELECT * FROM equipements WHERE id = :id");
+        $stmt = $pdo->prepare("SELECT * FROM equipements LEFT JOIN prets ON equipements.id = prets.equipement_id WHERE equipements.id = :id ORDER BY prets.date_sortie DESC LIMIT 1;");
         $stmt->execute(
             [':id' => (int) $equipement_id]
         );
@@ -68,6 +68,7 @@ $currentPage = "Équipements"
         <div class="card-body">
             <span class="badge text-bg-success  "><?= e($equipement['etat']) ?></span>
             <h5 class="card-title"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h5>
+            <p class="card-text"> Emprunter par : <?= e($equipement['emprunteur']) ?> </p>
             <?php if ($equipement['etat'] === "Disponible") { ?>
                 <a href="formulaire.php?equipement_id=<?= e($equipement['id']) ?>" class="btn btn-primary">Emprunter</a>
             <?php } ?>

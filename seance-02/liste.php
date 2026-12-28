@@ -4,8 +4,10 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 if (isset($_GET['q'])) {
   $q = $_GET['q'];
-  $sql = 'SELECT * FROM equipements WHERE designation LIKE '. '\'' . $q . '\' ORDER BY reference';
-  $equipements = $pdo->query($sql)->fetchAll();
+  $sql = 'SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference';
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute([':q' => $q]);
+  $equipements = $stmt->fetchAll();
 } else {
   $pdo = connecter();
   $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
