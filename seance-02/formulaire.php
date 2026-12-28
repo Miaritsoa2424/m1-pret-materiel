@@ -151,10 +151,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link" href="liste.html">Équipements</a>
+                                <a class="nav-link" href="liste.php">Équipements</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link active" href="formulaire.html">Nouveau prêt</a>
+                                <a class="nav-link active" href="formulaire.php">Nouveau prêt</a>
                             </li>
                         </ul>
                     </div>

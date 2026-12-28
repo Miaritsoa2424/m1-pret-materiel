@@ -22,10 +22,10 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link active" href="liste.html">Équipements</a>
+                                <a class="nav-link active" href="liste.php">Équipements</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                                <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                             </li>
                         </ul>
                     </div>
@@ -37,7 +37,7 @@
         </header>
 
         <main>
-            <a type="button" class="btn btn-outline-primary btn-sm" href="liste.html">Retour à la liste</a>
+            <a type="button" class="btn btn-outline-primary btn-sm" href="liste.php">Retour à la liste</a>
             <br>
             <br>
             <div class="card">
@@ -45,7 +45,7 @@
                     <span class="badge text-bg-success  ">Disponible</span>
                     <h5 class="card-title">VP-001 · Vidéoprojecteur</h5>
                     <p class="card-text">Salle B12 · acheté en 2023 </p>
-                    <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+                    <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
                 </div>
             </div>
             <br>
