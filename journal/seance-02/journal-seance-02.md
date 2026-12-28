@@ -48,6 +48,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12:43 | Ajouter une exception lors des id invalide ou introuvable | | |
 | 12:55 | Ajouter condition d'affichage du boutton Emprunter | | |
 | 13:00 | Echaper les textes | | |
+| 13:20 | Factoriser les headers et footer | | |
 
 
 ### Questions posées par le TP
@@ -69,7 +70,7 @@ Puisqu'il a ete ajoute dans gitignore
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 62 lignes etaient identiques avant / Les deux recopient les codes dans l'autre mais pour require, si le fichier est n'existe pas, la page ne se charge pas et induit une erreur. C'est le conflit entre deux variables de meme nom.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
