@@ -17,13 +17,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☒ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☒ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☒ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
+| Compétence                                            | 1   | 2   | 3   | 4   |
+| ----------------------------------------------------- | --- | --- | --- | --- |
+| Lire une requête HTTP (méthode, chemin)               | ☐   | ☒   | ☐   | ☐   |
+| Écrire une expression régulière simple                | ☐   | ☒   | ☐   | ☐   |
+| Organiser du code en plusieurs fichiers               | ☐   | ☐   | ☒   | ☐   |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☒   | ☐   | ☐   | ☐   |
+| Notions de sécurité d'un serveur web                  | ☐   | ☐   | ☒   | ☐   |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
 
@@ -34,20 +34,23 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                     | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 19:41 | 1      | Copie du contenue de index.php puis test des url:<br>URI et Chemin change par rapport au URl ajoute( / et /equipement ) . En ajoutant 3?q=cam, le serveur arrive a l'extraire et le mets dans requete |                       |                  |
+| 20:02 | 1      | Ajouter une condition avant de creer une instance de pdo                                                                                                                                              |                       |                  |
+|       | 3      |                                                                                                                                                                                                       |                       |                  |
+|       | 4      |                                                                                                                                                                                                       |                       |                  |
+|       | 5      |                                                                                                                                                                                                       |                       |                  |
+|       | 6      |                                                                                                                                                                                                       |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : 
+> Avant rtrim : Deux URI differents donc different chemin
+> Apres rtrim : meme URI meme si le URL est `/equipements/`
+> Parce que seul index.php serait le point d'entrer de l'utilisateur pour garantir la securite
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
