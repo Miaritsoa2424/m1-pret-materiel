@@ -1,15 +1,15 @@
 # Journal de la séance 3 : point d'entrée unique et routage
 
-| | |
-|---|---|
-| **Numéro ETU** | 003087  |
-| **Nom et prénom** | ANDRIAMITENOVOLA RAMANANJATO Miaritsoa Safidy  |
-| **Date** | 28-12-2026 |
-| **Durée réelle** |  |
-| **Dépôt public** | https://github.com/Miaritsoa2424/m1-pret-materiel.git |
-| **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
-| **Système et version de PHP** | Linux / php 8.4.28  |
+|                               |                                                       |
+| ----------------------------- | ----------------------------------------------------- |
+| **Numéro ETU**                | 003087                                                |
+| **Nom et prénom**             | ANDRIAMITENOVOLA RAMANANJATO Miaritsoa Safidy         |
+| **Date**                      | 28-12-2026                                            |
+| **Durée réelle**              |                                                       |
+| **Dépôt public**              | https://github.com/Miaritsoa2424/m1-pret-materiel.git |
+| **Chemin de ce journal**      | `journal/seance-02/journal-seance-02.md`              |
+| **Dernier commit**            |                                                       |
+| **Système et version de PHP** | Linux / php 8.4.28                                    |
 
 ---
 
@@ -26,6 +26,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
+
+- Scalabilite des fonctions 
+- Traitement des formulaires
 
 ---
 
