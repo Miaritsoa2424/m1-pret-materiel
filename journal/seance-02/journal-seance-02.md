@@ -54,6 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 16: 46 | Preparer la requete au lieu de faire une concatenation | | |
 | 16:48 | Supprimer l'echappement dans l'affichage de l'emprunteur | | |
 | 16:50 | Le navigateur execute directement le script JS parcequ'il se trouve dans une balise et le navigateur l'interprete comme une balise | | |
+| 17:00 | Ajouter un tableau de bord de bord dans index.php , creer la requete avec group by et count, trouver le composant bootstrap, integration | | |
 
 
 ### Questions posées par le TP
@@ -190,10 +191,6 @@ if ($erreur) {
 
 
 
-
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 6\. Erreurs et corrections
@@ -221,10 +218,10 @@ Stack trace:
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  D
+- **Démarche suivie** :  Creation de la requete avec group by, ajouter count, trouver un composant de tableau dans bootstrap, Integration de la page
 - **Résultat** (captures dans `journal/seance-02/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : Les etats qui ne sont pas rattaches a un equipement ne s'affiche pas dans le tableau de bord
 
 ---
 
