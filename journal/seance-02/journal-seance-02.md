@@ -40,8 +40,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 00:19  | 3 | Dans traitement.php, ajout try catch pour la transaction, Insertion de la ligne de pret puis mise a jour de l'equipement | Realisation d'une transaction, entrer dans rollback or qu'aucune transaction n'est lance | Ajoute de beginTransaction |
 |11:00| Utiliser la page formulaire.php et non traitement.php, Creer une fonction de validation des donnees en copiant les conditions dans traitement.php, Creation de la fonction save_pret en copiant la contenue de try/catch dans taitement.php, Utilisation Request method pour reconnaitre la requete d'entre dans la page, Orchestration des fonctions et erreurs, Enlever required pour les test de valeur vide cote serveur, SUpprimer traitement.php | | |
 |11:40| Mise a jour des liens dans la barre de navigation | | |
-|11:58| Mise a jour des liens dans la barre de navigation | | |
-
+|11:58| Partie 4 : Recevoir en get l'id de l'equipement puis inserer dans une variable, Creer une requete pour selectionner un equipement, Test de la requete, Creer une fonction php pour obtenir un equipement a l'aide de son id ,Tester la fonction avec en affichant le resultat avec var_dump| | |
+|12:16| Integrer les variables dans le detail de l'equipement| | |
+|12:20| Creer une requete pour recevoir l'historique d'emprunt| | |
+|12:25| Creation de la fonction pour lister l'historique| | | 
+| 12:40 | Integrer les variables dans la page pour l'historique | | |
+| 12:43 | Ajouter une exception lors des id invalide ou introuvable | | |
+| 12:55 | Ajouter condition d'affichage du boutton Emprunter | | |
+| 13:00 | Echaper les textes | | |
 
 
 ### Questions posées par le TP
@@ -154,6 +160,28 @@ $pdo = new PDO('sqlite:' . DB_FILE);
 - **Vérification effectuée** :  Test directement de la validation d'id equipement
 - **Apprentissage** : PHP gere tres bien la validation de donnees avec filter_var,pas besoin de condition === ou regex
 
+
+### Echange n° 5
+
+- **Partie / niveau** :  4 / 3
+- **Essai seul avant le prompt** :  9
+- **Prompt envoyé** :  En php,comment je peux rediriger vers une code http precis
+Par exemple, lors d'un traitement, si il y a un erreur, je veux afficher erreur 404
+- **Réponse retenue** :  ```<?php
+
+if ($erreur) {
+    http_response_code(404);
+    echo "Erreur 404 : Page introuvable";
+    exit;
+}
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  Test directement dans le code avec et sans echo
+- **Apprentissage** : Utiliser http_response_code pour definir le code HTTP retourné par le serveur.
+
+
+
+
+
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
@@ -178,6 +206,7 @@ Stack trace:
 #0 /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php(80): PDO->rollBack()
 #1 {main}
   thrown in /home/miaritsoa/ITU/m1/Harmonisation_competences/m1-pret-materiel/seance-02/traitement.php on line 80| Aucune transaction active or on realise un rollback |Ajouter beginTransaction pour debuter une transaction||
+| Call to a member function fecthAll() on trueNULL | Erreur de syntaxe et toujours mettre execute hors de variable | | |
 ---
 
 ## 7\. Défi de niveau 3 (si réalisé)

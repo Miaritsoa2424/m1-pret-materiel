@@ -1,3 +1,59 @@
+<?php
+
+use Uri\UriException;
+
+    require __DIR__ . '/inc/db.php';
+    $equipement_id = $_GET['id'];
+
+    function getEquipement ($pdo, $equipement_id){
+        try{
+            $stmt = $pdo->prepare("SELECT * FROM equipements WHERE id = :id");
+            $stmt->execute(
+                [':id' => (int) $equipement_id]
+            );
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (empty($result)) {
+                http_response_code(404);
+                echo "Erreur 404 : Cet equipement n'est pas disponible dans le systeme";
+                exit;
+            }
+            return $result;
+        }catch (PDOException $e) {
+            http_response_code(500);
+            echo "Erreur lors de la récupération de l'équipement : " . $e->getMessage();
+            exit;
+        }
+     
+    }
+
+    function getHistory ($pdo, $equipement_id){
+        try {
+            $sql = "SELECT emprunteur,date_sortie,date_retour_effective FROM prets WHERE equipement_id = :equipement_id order by date_sortie desc";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute(
+                [":equipement_id" => (int) $equipement_id]
+            );
+            return $stmt->fetchAll();
+        } catch (\Throwable $th) {
+            http_response_code(500);
+            echo "Erreur de recuperation de l'historique : " . $th->getMessage();
+            exit;
+        }
+    }
+
+    if(!empty($equipement_id)){
+        $pdo = connecter();
+        $equipement = getEquipement($pdo, $equipement_id);
+        $history = getHistory($pdo, $equipement_id);
+    }else{
+        throw new Exception("Id invalide");
+    }
+
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 
@@ -42,17 +98,21 @@
             <br>
             <div class="card">
                 <div class="card-body">
-                    <span class="badge text-bg-success  ">Disponible</span>
-                    <h5 class="card-title">VP-001 · Vidéoprojecteur</h5>
-                    <p class="card-text">Salle B12 · acheté en 2023 </p>
-                    <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
+                    <span class="badge text-bg-success  "><?= e($equipement['etat']) ?></span>
+                    <h5 class="card-title"><?= e($equipement['reference']) ?> · <?= e( $equipement['designation']) ?></h5>
+                    <?php if ($equipement['etat'] === "Disponible") { ?>
+                    <a href="formulaire.php?equipement_id=<?= e($equipement['id']) ?>" class="btn btn-primary">Emprunter</a>
+                    <?php } ?>
                 </div>
             </div>
             <br>
             <h5>Historique des emprunts</h5>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item">Rakoto · 12/11 → 14/11 </li>
-                <li class="list-group-item">Rasolofo · 15/11 → 17/11 </li>
+                <?php foreach ($history as $h) { ?>
+                <li class="list-group-item"><?= e($h['emprunteur']) ?> · <?= e($h['date_sortie']) ?> → <?php if (!is_null($h['date_retour_effective'])) {
+                    echo $h['date_retour_effective'];
+                }  ?> </li>
+                <?php } ?>
             </ul>
 
         </main>
