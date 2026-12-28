@@ -2,7 +2,15 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+if (isset($_GET['q'])) {
+  $q = $_GET['q'];
+  $sql = 'SELECT * FROM equipements WHERE designation LIKE '. '\'' . $q . '\' ORDER BY reference';
+  $equipements = $pdo->query($sql)->fetchAll();
+} else {
+  $pdo = connecter();
+  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+}
+
 $currentPage = "Équipements";
 function badgeClass(string $etat): string
 {
@@ -16,6 +24,8 @@ function badgeClass(string $etat): string
   return '';
 }
 
+
+
 ?>
 
 
@@ -24,6 +34,13 @@ function badgeClass(string $etat): string
 <main>
 
   <h2>Équipements</h2>
+  <form action="liste.php" method="GET">
+    <div class="input-group mb-3">
+      <input type="text" name="q" class="form-control" placeholder="Rechercher par designation" aria-label="Rechercher par designation" aria-describedby="button-addon2">
+      <button class="btn btn-outline-secondary" type="submit" id="button-addon2">Rechercher</button>
+    </div>
+  </form>
+
   <table class="table table-striped mb-0">
     <thead>
       <tr>

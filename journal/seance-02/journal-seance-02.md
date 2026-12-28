@@ -49,6 +49,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12:55 | Ajouter condition d'affichage du boutton Emprunter | | |
 | 13:00 | Echaper les textes | | |
 | 13:20 | Factoriser les headers et footer | | |
+| 16:24 | Ajout de champ de recherche par designation, rechercher un composant de recherche dans bootstrap, recevoir variable get, Ajouter une condition pour le choix du sql(avec ou sans filtre) | | ||
+| 16:14 | Apres avoir tester avec '' OR '1'='1', tous les equipements se sont tous affiche. Ce scenario est du au fait que ' OR '1'='1 ajoutes une seconde condition, et 1=1 est toujours vrai donc la filtre prend tous les elements dans la table | | |
 
 
 ### Questions posées par le TP
