@@ -228,45 +228,51 @@ Stack trace:
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Différence entre GET et POST, avec un usage de chacun dans l'application**
+GET est un protocole ou les parametres envoyes sont accessibles dans le lien tandis que post est un protocole ou les parametres sont caches. Dans l'application, GET nous sert par exemple pour rechercher un equipement mais pour la creation de pret, nous utilisant post pour securiser le procedure de pret.
 
 **2\. Pourquoi une requête préparée plutôt qu'une concaténation ?**
+Pour securiser l'application contre l'injection SQL
 
 **3\. Rôle de `htmlspecialchars`, et faille évitée**
 
 **4\. Pourquoi rediriger après un POST réussi ?**
+Pour eviter que l'utilisateur redemande la meme requete, ce qui menerai a par exemple une double insertion
 
 **5\. Différence entre `include` et `require`**
+Include : Si le fichier n'est pas disponible, la page rechargera toujours mais ingnore juste le fichier introuvable
+Require : Si le fichier est absent, la page arrete le chargement et affiche une erreur
 
 **6\. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
-
+ - Scalabilite : Les fonctions sont dans la meme page que l'affichage, donc,si une autre page a besoin de la meme fonction, on doit la recree
+ - Le traitement des formulaires doivent etre gere dans une autre fichier (traitement.php) pour eviter beaucoup de condition dans la page ce qui peut mener a plusieurs failles
 ---
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** : GET/POST, Traitement avec PDO, Echappement, Include et require
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
-- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. 2\. 3\.  
+- **Part du travail assistée par l'IA** (estimation en %) :  10%
+- **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3\) : 1\. Scalabilite des fonctions 2\.Traitement des formulaires 3\.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10\. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur  
-- [ ] Numéro ETU renseigné en tête de journal  
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public  
-- [ ] Captures dans `journal/seance-02/captures/`  
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur  
+- [x] Numéro ETU renseigné en tête de journal  
+- [x] Journal placé dans `journal/seance-02/` du dépôt public  
+- [x] Captures dans `journal/seance-02/captures/`  
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés  
+- [x] Tag `seance-02` créé et poussé
