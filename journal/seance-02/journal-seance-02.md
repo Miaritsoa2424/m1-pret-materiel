@@ -5,10 +5,10 @@
 | **Numéro ETU** | 003087  |
 | **Nom et prénom** | ANDRIAMITENOVOLA RAMANANJATO Miaritsoa Safidy  |
 | **Date** | 22-12-2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 5h |
 | **Dépôt public** | https://github.com/Miaritsoa2424/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** |  |
+| **Dernier commit** | Seance 02 / Partie 8 : Ajout d'explications sur GET/POST, requêtes préparées, et organisation du code |
 | **Système et version de PHP** | Linux / php 8.4.28  |
 
 ---
