@@ -48,3 +48,9 @@ function url(?string $chemin): string
 {
     return $chemin === null ? '' : '/' . ltrim($chemin, '/');
 }
+
+function ecrire_requete_log(string $requete, string $methode, string $response_code): void
+{
+    $log_entry = date('Y-m-d H:i:s') . ' - Requête: ' . $requete . ' - Méthode: ' . $methode . ' - Code de réponse: ' . $response_code . PHP_EOL;
+    file_put_contents(__DIR__ . '/../data/acces.log', $log_entry, FILE_APPEND);
+}

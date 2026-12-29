@@ -18,11 +18,14 @@ function repartir(string $methode, string $chemin, array $routes): void
 
         array_shift($trouve);
         $action(...array_map('intval', $trouve));
+        ecrire_requete_log($chemin, $methode, '200');
         return;
     }
 
     if ($chemin_connu) {
+        ecrire_requete_log($chemin, $methode, '405');
         erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
+    ecrire_requete_log($chemin, $methode, '404');
     erreur(404, 'Page introuvable.');
 }
