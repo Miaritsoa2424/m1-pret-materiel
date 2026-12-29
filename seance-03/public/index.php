@@ -1,9 +1,8 @@
 <?php
-header('Content-Type: text/plain; charset=UTF-8');
-
 
 require __DIR__ . '/../src/actions.php';
 require __DIR__ . '/../src/router.php';
+require __DIR__ . '/../src/db.php';
 
 $routes = require __DIR__ . '/../src/routes.php';
 

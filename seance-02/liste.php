@@ -14,7 +14,7 @@ if (isset($_GET['q'])) {
 }
 
 $currentPage = "Équipements";
-function badgeClass(string $etat): string
+function classe_etat(string $etat): string
 {
   if ($etat === 'Disponible') {
     return 'table-success';
@@ -63,7 +63,7 @@ function badgeClass(string $etat): string
           <tr>
             <td><?= e($eq['reference']) ?></td>
             <td><?= e($eq['designation']) ?></td>
-            <td class="<?= badgeClass($eq['etat']) ?>"><?= e($eq['etat']) ?></td>
+            <td class="<?= classe_etat($eq['etat']) ?>"><?= e($eq['etat']) ?></td>
             <td><a href="detail.php?id=<?= (int) $eq['id'] ?>" class="btn btn-primary btn-sm">Voir</a></td>
           </tr>
       <?php endforeach;

@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 20:15 | 2      | Completer les expressions regulieres manquantes                                                                                                                                                       | Difficulte a lire une expression reguliere                                                                                                                                                                   | Demander a un IA de lister toutes les significations des expressions regulieres dans le code                |
 | 09:57 | 2      | Remplir les 4 trous dans router.php                                                                                                                                                                   | Verification si une expression suit un regex                                                                                                                                                                 | utiliser preg_match                                                                                         |
 | 20:27 | 2      | Brancher le tout dans public/index.php                                                                                                                                                                | Toujours page introuvable meme si les ressources sont disponible car trim dans la fonction chemin courant supprime "/" du debut et fin,et sans le debut,preg macth n'arrive pas a trouver la bonne ressource | Utilisation de rtrim dans la fonction chemin courant pour supprimer uniquement le "/" dans la fin su string |
-|       | 6      |                                                                                                                                                                                                       |                                                                                                                                                                                                              |                                                                                                             |
+| 21:00 | 3      | migrer l'application dans l'architecture attendu(implementation des fonctions dans le cahiers de charge)                                                                                              |                                                                                                                                                                                                              |                                                                                                             |
 
 ### Questions posées par le TP
 
@@ -58,7 +58,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : un seul fichier PHP est accessible, public/index.php. Avant, chaque page contenait la connexion à la base, l'inclusion du header et du footer, et son titre. Les couleurs des états étaient aussi répétées dans 3 fichiers. Maintenant, la connexion, la mise en page et les couleurs sont écrites une seule fois.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
