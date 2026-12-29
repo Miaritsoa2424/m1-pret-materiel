@@ -34,14 +34,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                                                                                     | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 19:41 | 1      | Copie du contenue de index.php puis test des url:<br>URI et Chemin change par rapport au URl ajoute( / et /equipement ) . En ajoutant 3?q=cam, le serveur arrive a l'extraire et le mets dans requete |                       |                  |
-| 20:02 | 1      | Ajouter une condition avant de creer une instance de pdo                                                                                                                                              |                       |                  |
-|       | 3      |                                                                                                                                                                                                       |                       |                  |
-|       | 4      |                                                                                                                                                                                                       |                       |                  |
-|       | 5      |                                                                                                                                                                                                       |                       |                  |
-|       | 6      |                                                                                                                                                                                                       |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                     | Difficulté rencontrée                                                                                                                                                                                        | Solution trouvée                                                                                            |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| 19:41 | 1      | Copie du contenue de index.php puis test des url:<br>URI et Chemin change par rapport au URl ajoute( / et /equipement ) . En ajoutant 3?q=cam, le serveur arrive a l'extraire et le mets dans requete |                                                                                                                                                                                                              |                                                                                                             |
+| 20:02 | 1      | Ajouter une condition avant de creer une instance de pdo                                                                                                                                              |                                                                                                                                                                                                              |                                                                                                             |
+| 20:15 | 2      | Completer les expressions regulieres manquantes                                                                                                                                                       | Difficulte a lire une expression reguliere                                                                                                                                                                   | Demander a un IA de lister toutes les significations des expressions regulieres dans le code                |
+| 09:57 | 2      | Remplir les 4 trous dans router.php                                                                                                                                                                   | Verification si une expression suit un regex                                                                                                                                                                 | utiliser preg_match                                                                                         |
+| 20:27 | 2      | Brancher le tout dans public/index.php                                                                                                                                                                | Toujours page introuvable meme si les ressources sont disponible car trim dans la fonction chemin courant supprime "/" du debut et fin,et sans le debut,preg macth n'arrive pas a trouver la bonne ressource | Utilisation de rtrim dans la fonction chemin courant pour supprimer uniquement le "/" dans la fin su string |
+|       | 6      |                                                                                                                                                                                                       |                                                                                                                                                                                                              |                                                                                                             |
 
 ### Questions posées par le TP
 
@@ -54,7 +54,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> > Réponse : `...` : Inserer respectivement les elements d'un tableau en argument d'une fonction. 404 signifie que le ressource demandee n'est pas disponible mais 405 s'agit d'un appel avec une fausse methode. C'est de centraliser dans un seul point le traitement, mais il reste quand meme des failles puisque dans d'autre ressource, on peut utiliser autre variable et non du int
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -97,25 +97,34 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : Donne moi la signification de chaque bout de regex
+- **Réponse retenue (résumé)** : ^: debut de l'URL, $: fin, \d+: un ou plusieurs chiffres
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : 
+- **Apprentissage (une phrase, avec vos mots)** : 
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt (durée, résultat)** :15mn , Recherche de condition pour le matching entre chemin demande et chemin existant en faisant un egalite entre string
+- **Prompt envoyé** : Comment verifier si une expression respecte une expression reguliere en php
+- **Réponse retenue (résumé)** : Utilisation de preg_match
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Documentation php
+- **Apprentissage (une phrase, avec vos mots)** : preg_match pour la verification regex
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+
+### Échange n° 3
+
+- **Partie / niveau** : 2/1
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : Que signifie array_shift et array_map dans php?
+- **Réponse retenue (résumé)** : array_shift : Suppression du premier element d'un tableau, Array_map: appliquer une fonction a chaque element d'un tableau
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Documentation php
+- **Apprentissage (une phrase, avec vos mots)** : 
 
 ---
 
