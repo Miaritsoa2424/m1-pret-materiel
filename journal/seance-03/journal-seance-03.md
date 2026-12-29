@@ -68,17 +68,17 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 3. Tests du routeur (partie 4)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| Test                                     | Résultat observé                                                | Conforme à l'attendu ? |
+| ---------------------------------------- | --------------------------------------------------------------- | ---------------------- |
+| `GET /`                                  | 200, Affiche le tableau de bord                                 | Oui                    |
+| `GET /equipements/`                      | 200, Supprime le dernier / et affiche la liste des equipements  | Oui                    |
+| `GET /equipements/3?q=x`                 | 200, Detail d'un equipement et ignore le parametre de recherche | Oui                    |
+| `GET /equipements/999`                   | 404, Equipement indisponible                                    | Oui                    |
+| `GET /equipements/abc`                   | 404, Ressource indisponible                                     | Oui                    |
+| `POST /equipements`                      | 405, Méthode non autorisée pour cette adresse.                  | Oui                    |
+| `GET /prets/3/retour`                    | 405, Méthode non autorisée pour cette adresse.                  | Oui                    |
+| `POST /prets/3/retour` (prêt déjà rendu) |                                                                 |                        |
+| `GET /index.php`                         | 404, Page introuvable.                                          | Oui                    |
 
 ---
 
