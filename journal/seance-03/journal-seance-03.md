@@ -84,10 +84,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : Le navigateur telecharge directement le fichier sqlite
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404,404,404
+- **Explication du risque** : n'importe qui peut télécharger la base et lire les noms et les e-mails des emprunteurs
+- **Règle d'architecture retenue** : aucun fichier contenant des identifiants et donnees confidentiels dans public
 
 ---
 
