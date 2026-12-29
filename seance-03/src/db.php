@@ -13,5 +13,3 @@ function connecter(): PDO
     }
 
 }
-
-// Échappe un texte avant affichage dans une page HTML

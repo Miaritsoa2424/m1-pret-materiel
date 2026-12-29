@@ -140,10 +140,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : Creer une fonction ecrire_requete_log dans helpers, Appeler la fonction dans repartir
+- **Résultat** (captures dans `journal/seance-03/captures/`) : Oui
+- **Limites constatées** : Les codes de reponse sont limites.
 
 ---
 
@@ -155,47 +155,48 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour eviter l'acces au fichier confidentiel au client
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Contient le lien complet demande par le client / Utilisation de parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : Ressource inexistant / 405 : ressource existant mais mauvaise methode
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> ob_start() : creer une memoire tampon et enregistrer la sortie dans le memoire / `ob_get_clean()`: Copier le contenu du memoire tampon dans une variable puis nettoyer
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> - Redefinition des fonctions si une autre page en a besoin
+> - 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Fonctionnement des mapping des routes dans les framework
+- **Une notion encore floue** :  regex
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 5%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
+  1. L'acces au donnee dans les actions
+  2. dispersion des fonctions
   3.
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                            | 1   | 2   | 3   | 4   |
+| ----------------------------------------------------- | --- | --- | --- | --- |
+| Lire une requête HTTP (méthode, chemin)               | ☐   | ☐   | ☐   | ☒   |
+| Écrire une expression régulière simple                | ☐   | ☐   | ☒   | ☐   |
+| Organiser du code en plusieurs fichiers               | ☐   | ☐   | ☒   | ☐   |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐   | ☐   | ☐   | ☒   |
+| Notions de sécurité d'un serveur web                  | ☐   | ☐   | ☒   | ☐   |
 
 ---
 

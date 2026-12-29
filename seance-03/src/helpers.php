@@ -39,9 +39,9 @@ function vue(string $gabarit, array $variables, string $titre): void
    extract($variables, EXTR_SKIP);
 
    ob_start();
-   require __DIR__ . '/../templates/' . $gabarit . '.php';
+   require RACINE . 'templates/' . $gabarit . '.php';
     $content = ob_get_clean();
-   require __DIR__ . '/../templates/layout.php';
+   require RACINE . 'templates/layout.php';
 }
 
 function url(?string $chemin): string
@@ -52,5 +52,5 @@ function url(?string $chemin): string
 function ecrire_requete_log(string $requete, string $methode, string $response_code): void
 {
     $log_entry = date('Y-m-d H:i:s') . ' - Requête: ' . $requete . ' - Méthode: ' . $methode . ' - Code de réponse: ' . $response_code . PHP_EOL;
-    file_put_contents(__DIR__ . '/../data/acces.log', $log_entry, FILE_APPEND);
+    file_put_contents(RACINE . 'data/acces.log', $log_entry, FILE_APPEND);
 }
